@@ -1,19 +1,24 @@
 import java.io.Closeable;
 import java.util.Scanner;
 
+// This is my custom class to facilitate error handling for user input.
 public class InputUtils implements Closeable {
 
+  /// Scans STDIN for input.
   private Scanner scanner;
 
+  /// Creates a new InputUtils object
   public InputUtils() {
     scanner = new Scanner(System.in);
   }
 
+  /// Closes the scanner and STDIN
   @Override
   public void close() {
     scanner.close();
   }
 
+  /// Gets user input with a prompt and transformer
   public <T> T getUserInput(String message, InputTransformer<T> transformer) {
     while (true) {
       System.out.print(message);
@@ -25,14 +30,19 @@ public class InputUtils implements Closeable {
     }
   }
 
+  /// Handles the transforming of the users' string into an actual value.
   public static interface InputTransformer<T> {
+    /// Takes userInput and turns it into a value of type T.
     public T transform(String userInput) throws InvalidInputException;
   }
 
+  /// Thrown when a user inputted invalid input.
   public static class InvalidInputException extends Exception {
 
+    /// What to say to the user to get them to enter a valid value.
     private String feedback;
 
+    /// Returns the feedback to be displayed to the user
     public String getUserFeedback() {
       return feedback;
     }
@@ -43,16 +53,7 @@ public class InputUtils implements Closeable {
     }
   }
 
-  private static StringTransformer stringTransformer;
-
-  static StringTransformer getStringTransformer() {
-    if (stringTransformer == null) {
-      stringTransformer = new StringTransformer();
-    }
-
-    return stringTransformer;
-  }
-
+  /// A transformer that allows any user input and just returns it.
   public static class StringTransformer
     implements InputUtils.InputTransformer<String> {
 
@@ -62,16 +63,8 @@ public class InputUtils implements Closeable {
     }
   }
 
-  private static IntegerTransformer integerTransformer;
-
-  static IntegerTransformer getIntegerTransformer() {
-    if (integerTransformer == null) {
-      integerTransformer = new IntegerTransformer();
-    }
-
-    return integerTransformer;
-  }
-
+  /// An input transformer that interprets the user's input as an integer.
+  /// You may optionally specify a minimum and maximum value.
   public static class IntegerTransformer
     implements InputUtils.InputTransformer<Integer> {
 
@@ -114,6 +107,7 @@ public class InputUtils implements Closeable {
     }
   }
 
+  /// Transforms a yes or no question into a boolean.
   public static class BooleanTransformer
     implements InputUtils.InputTransformer<Boolean> {
 

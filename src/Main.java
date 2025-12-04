@@ -37,6 +37,7 @@ class Main {
         new InputUtils.BooleanTransformer()
       );
 
+      /// Respond to the user based on what they said.
       if (exerciser) {
         if (bike.speed < 5) {
           System.out.println(
